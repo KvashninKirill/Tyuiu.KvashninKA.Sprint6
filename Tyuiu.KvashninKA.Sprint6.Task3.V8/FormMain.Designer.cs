@@ -67,7 +67,7 @@
             buttonHelp_KKA.TabIndex = 7;
             buttonHelp_KKA.Text = "Справка";
             buttonHelp_KKA.UseVisualStyleBackColor = true;
-            buttonHelp_KKA.Click += this.buttonHelp_KKA_Click;
+            buttonHelp_KKA.Click += buttonHelp_KKA_Click;
             // 
             // buttonDone_KKA
             // 

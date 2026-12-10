@@ -73,7 +73,7 @@
             groupBoxInput_KKA.Controls.Add(textBoxStopStep_KKA);
             groupBoxInput_KKA.Location = new Point(373, 12);
             groupBoxInput_KKA.Name = "groupBoxInput_KKA";
-            groupBoxInput_KKA.Size = new Size(281, 74);
+            groupBoxInput_KKA.Size = new Size(619, 74);
             groupBoxInput_KKA.TabIndex = 10;
             groupBoxInput_KKA.TabStop = false;
             groupBoxInput_KKA.Text = "Ввод данных";
