@@ -24,7 +24,7 @@ namespace Tyuiu.KvashninKA.Sprint6.Task5.V17.Lib
                     continue;
                 }
 
-                string[] parts = line.Split(new char[] { ' ', '\t', ';', ',' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] parts = line.Split(new char[] { ' ', '\t', ';', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
                 foreach (string part in parts)
                 {
