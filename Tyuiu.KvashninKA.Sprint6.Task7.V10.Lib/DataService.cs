@@ -8,22 +8,43 @@ namespace Tyuiu.KvashninKA.Sprint6.Task7.V10.Lib
     {
         public int[,] GetMatrix(string path)
         {
-            string[] lines = File.ReadAllLines(path);
+            string[] rawLines = File.ReadAllLines(path);
+            string[] lines = rawLines
+                .Where(line => !string.IsNullOrWhiteSpace(line))
+                .ToArray();
+
+            if (lines.Length == 0)
+            {
+                return new int[0, 0];
+            }
+
+            char[] separators = new char[] { ';', '\t', ',' };
             int rows = lines.Length;
-            int cols = lines[0].Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Length;
+            int cols = lines[0]
+                .Split(separators, StringSplitOptions.RemoveEmptyEntries)
+                .Length;
 
             int[,] matrix = new int[rows, cols];
 
             for (int r = 0; r < rows; r++)
             {
-                string[] values = lines[r].Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] values = lines[r]
+                    .Split(separators, StringSplitOptions.RemoveEmptyEntries);
+
                 for (int c = 0; c < cols; c++)
                 {
-                    matrix[r, c] = Convert.ToInt32(values[c]);
+                    if (c < values.Length)
+                    {
+                        matrix[r, c] = Convert.ToInt32(values[c].Trim());
+                    }
+                    else
+                    {
+                        matrix[r, c] = 0;
+                    }
                 }
             }
 
-            int targetRow = 4; // 5-я строка (индекс 4 при нумерации с 0)
+            int targetRow = 4; 
             if (rows > targetRow)
             {
                 for (int c = 0; c < cols; c++)
