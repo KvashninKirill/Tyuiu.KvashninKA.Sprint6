@@ -25,8 +25,7 @@ namespace Tyuiu.KvashninKA.Sprint6.Task6.V25.Lib
 
             foreach (string word in words)
             {
-                if (word.IndexOf('E') >= 0 || word.IndexOf('e') >= 0 ||
-                    word.IndexOf('Е') >= 0 || word.IndexOf('е') >= 0)
+                if (word.Contains('E') || word.Contains('Е'))
                 {
                     resultWords.Add(word);
                 }
